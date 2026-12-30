@@ -1,0 +1,299 @@
+/* Polices embarquées dans index.html : aucune requête de plus. */
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+:root {
+  /* Thème « plugin studio » de Holy Pitch! (famille) : bleu nuit, ambre = ce qui est actif ou principal. */
+  --bg: #131820;
+  --surface: #19212c;
+  --surface-2: #1f2937;
+  --well: #0b0f15;
+  --ink: #dfe7f0;
+  --muted: #8494a8;
+  --line: #263140;
+  --accent: #ffb03b;
+  --accent-ink: #1a1205;
+  --accent-soft: rgba(255, 176, 59, 0.14);
+  --voice: #46d2ff;
+  --good: #3ddc84;
+  --warn: #ffd166;
+  --bad: #ff5d5d;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-body: "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 10px;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+:root {
+  --rest-h: 104px;
+}
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: max(8px, env(safe-area-inset-top, 0px)) 12px calc(var(--rest-h) + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- En-tête ---------- */
+.hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  margin-bottom: -16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 min(22px, 5.3vw)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.hdr-version {
+  font: 500 10px/1.3 var(--font-mono);
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Cases ----------
+   À faire : fond clair, bordure et case ambre. Fait : plus de fond, tout en gris. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 14px;
+  border: 1px solid #3b4a5e;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  text-align: left;
+}
+.check-box {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  fill: var(--well);
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+.check-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.check-label {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.check-sub {
+  font-size: 15px;
+  line-height: 1.35;
+  color: #b4c1d0;
+}
+.check-block {
+  min-height: 56px;
+  padding-inline: 14px;
+  border-color: transparent;
+  background: none;
+}
+.check-block .check-label {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.check-set {
+  width: auto;
+  margin-left: 28px;
+}
+.check-set .check-label {
+  font: 700 20px/1.2 var(--font-mono);
+  letter-spacing: -0.02em;
+}
+.check[aria-checked="true"] {
+  border-color: var(--line);
+  background: none;
+}
+.check-block[aria-checked="true"] {
+  border-color: transparent;
+}
+.check[aria-checked="true"] .check-label,
+.check[aria-checked="true"] .check-sub {
+  color: #64748a;
+}
+.check[aria-checked="true"] .check-box {
+  fill: #3a475a;
+  stroke: #3a475a;
+}
+.check-box path {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clear {
+  min-height: 60px;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: none;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---------- Chrono ---------- */
+.rest {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  padding: 0 12px env(safe-area-inset-bottom, 0px);
+  border-top: 2px solid var(--line);
+  background: var(--well);
+}
+.rest-inner {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  height: var(--rest-h);
+  max-width: 536px;
+  margin: 0 auto;
+}
+.rest-time {
+  font: 700 52px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.rest-btn {
+  height: 80px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.rest-start {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.rest-reset {
+  background: var(--surface-2);
+  border-color: #3b4a5e;
+}
+.rest-running {
+  border-color: var(--accent);
+}
+.rest-running .rest-time {
+  color: var(--accent);
+}
+.rest-running .rest-start {
+  background: var(--surface);
+  color: #64748a;
+}
+.rest-done {
+  border-color: var(--good);
+  background: var(--good);
+}
+.rest-done .rest-time {
+  color: #062612;
+}
+.rest-done .rest-btn {
+  background: #062612;
+  border-color: #062612;
+  color: #fff;
+}
+
+/* ---------- Confirmation ---------- */
+.confirm {
+  width: calc(100% - 24px);
+  max-width: 420px;
+  margin: auto auto calc(var(--rest-h) + 12px);
+  padding: 20px;
+  border: 1px solid #3b4a5e;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.confirm::backdrop {
+  background: rgba(5, 8, 12, 0.7);
+}
+.confirm h2 {
+  font-size: 22px;
+}
+.confirm p {
+  margin: 4px 0 16px;
+  color: #b4c1d0;
+}
+.confirm button {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  border: 1px solid #3b4a5e;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: 18px;
+  font-weight: 700;
+}
+.confirm .confirm-yes {
+  margin-bottom: 10px;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
